@@ -1,0 +1,1 @@
+Kids Real World, stand-alone. Copied from Grand Fable GP stage 4 (engine e4e2641); own files: index.html, app-shim.js, sw.js, manifest, icons, open.webp, and leave/resume in assets/realworld/rw_version.js

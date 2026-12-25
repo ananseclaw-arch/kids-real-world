@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kids Real World</title>
+<meta name="description" content="Drive and walk around an open city.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kids Real World">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b0e14;color:#e6eef8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+/* opening screen: one evening picture of the city, the name, a thin bar (the markup comes from the shared loader) */
+#rwLoad,.ar-stop{position:fixed;inset:0;padding:0 calc(24px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))!important;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;background:linear-gradient(180deg,rgba(11,14,20,0) 40%,rgba(11,14,20,.92) 88%),url(open.webp) 50% 50%/cover #0b0e14}
+#rwLoad .ananse-wrap,#rwLoad h2{display:none}
+#rwLoad::before{content:"Kids Real World"}
+#rwLoad::before,.ar-stop h1{margin:0 0 6px;font-size:clamp(30px,8vw,44px);font-weight:600;line-height:1.1;letter-spacing:-.01em;color:#fff}
+#rwLoad p{margin:0;font-size:15px;color:#c3ccd9!important;font-variant-numeric:tabular-nums}
+#rwLoad>div:last-child{width:100%!important;max-width:420px;height:3px!important;margin:16px 0 0!important;background:rgba(230,238,248,.24)!important}
+#rwLoad #rwBar{background:#f2a649!important}
+.ar-stop p{margin:0 0 18px;font-size:17px;line-height:1.45;color:#c3ccd9;max-width:34ch}
+.ar-stop button{height:52px;padding:0 26px;border:0;border-radius:12px;background:#f2a649;color:#1a1206;font:600 17px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
+#arToast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,24px);max-width:90vw;padding:12px 18px;border-radius:12px;background:#161b26;border:1px solid #2a3241;font-size:16px;text-align:center;opacity:0;transition:.2s;z-index:9999;pointer-events:none}
+#arToast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="app"><div id="rwLoad"><p>Loading</p></div></div>
+<script src="app-shim.js"></script>
+<script>
+/* the main file is tried three times, then a button is offered */
+(function(){let n=0;
+function go(){n++;let done=false;const s=document.createElement("script");s.src="race3d.js?try="+n;
+ const fail=()=>{if(done)return;done=true;clearTimeout(t);s.remove();n<3?go():renderHome();};const t=setTimeout(()=>{if(!done)renderHome();},30000);
+ s.onerror=fail;s.onload=()=>{if(done)return;done=true;clearTimeout(t);typeof gpRealWorld==="function"?arOpen():renderHome();};document.head.appendChild(s);}
+go();})();
+if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{});});
+</script>
+</body>
+</html>
