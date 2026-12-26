@@ -1,6 +1,6 @@
 /* Kids Real World service worker. Scope: this folder only (./).
    Other apps live on the same address, so it only ever creates, deletes and reads caches whose name starts with "krw-". */
-const VERSION = "9d8c1bb-track";   // tools/build.sh writes the shared engine commit + date here on every build
+const VERSION = "c02fecd-track";   // tools/build.sh writes the shared engine commit + date here on every build
 const CACHE = "krw-" + VERSION;
 const mine = (q, o) => caches.open(CACHE).then(c => c.match(q, o));
 const CORE = ["./", "./index.html", "./app-shim.js", "./race3d.js", "./manifest.webmanifest", "./vendor/three.r128.min.js", "./assets/vendor/GLTFLoader.r128.js", "./assets/vendor/meshopt_decoder.js",
