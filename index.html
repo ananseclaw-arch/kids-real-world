@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Kids Real World">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="assets/realworld/rw_login.css">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
@@ -33,8 +34,10 @@ html,body{margin:0;min-height:100%;background:#0b0e14;color:#e6eef8;font-family:
 </head>
 <body>
 <div id="app"><div id="rwLoad"><p>Loading</p></div></div>
+<script src="assets/realworld/rw_login.js"></script>
 <script src="app-shim.js"></script>
 <script>
+arLogin();
 /* the main file is tried three times, then a button is offered */
 (function(){let n=0;
 function go(){n++;let done=false;const s=document.createElement("script");s.src="race3d.js?try="+n;
